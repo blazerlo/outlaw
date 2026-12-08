@@ -2456,7 +2456,7 @@ do
                     return
                 end
                 local InTextBox = UserInputService:GetFocusedTextBox() ~= nil
-                if (not GPE) or (Library.WindowOpenState and not InTextBox) then
+                if not InTextBox then
                     if tostring(Input.KeyCode) == Keybind.Key then
                         if Keybind.Mode == "Toggle" then
                             Keybind:Press()
@@ -2477,9 +2477,6 @@ do
                 end
             end)
             Library:Connect(UserInputService.InputEnded, function(Input, GPE)
-                if GPE then
-                    return
-                end
                 if Keybind.Value == "None" then
                     return
                 end
