@@ -6336,7 +6336,7 @@ for _, Name in ipairs(Order) do
     local Code = MODS[Name]
     local fn, err = loadstring(Code)
     if not fn then error("[outlaw_all] loadstring failed for " .. Name .. ": " .. tostring(err)) end
-    local ok, res = pcall(fn)
+    local ok, res = xpcall(fn, debug.traceback)
     if not ok then error("[outlaw_all] exec failed for " .. Name .. ": " .. tostring(res)) end
     Results[Name] = res
 end
@@ -6348,7 +6348,7 @@ return Library, Toggles, Options
     local function InlineLoadOutlawCore()
         local fn, Err = loadstring(InlineOutlawCore, "=outlaw_all_embedded")
         if not fn then error(tostring(Err), 0) end
-local Ok, Lib, Tog, Opt = pcall(fn)
+local Ok, Lib, Tog, Opt = xpcall(fn, debug.traceback)
         if Ok and Lib then return Lib, Tog, Opt end
         if not Ok then error('[bundle] InlineLoadOutlawCore pcall: ' .. tostring(Lib), 0) end
         error('[bundle] InlineLoadOutlawCore returned nil library', 0)
