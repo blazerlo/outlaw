@@ -1473,7 +1473,7 @@ do
                     Size = UDim2.new(0, 22, 0, 12),
                     BorderSizePixel = 0,
                     BackgroundColor3 = Library.Theme["Accent"]
-                }):AddToTheme({ BackgroundColor3 = "Accent" })
+                })
                 Library:Create("UIStroke", {
                     Name = "\0",
                     Parent = Items["ColorpickerButton"].Instance,
